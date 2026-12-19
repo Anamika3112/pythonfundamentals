@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+</head>
+<body>
+
+    <h1>Simple Calculator</h1>
+
+    <input type="number" id="a" placeholder="Enter first number">
+    <br><br>
+
+    <input type="number" id="b" placeholder="Enter second number">
+    <br><br>
+
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">-</button>
+    <button onclick="calculate('*')">*</button>
+    <button onclick="calculate('/')">/</button>
+
+    <h3 id="result">Result:</h3>
+
+    <script>
+        function calculate(op) {
+            let a = parseFloat(document.getElementById("a").value);
+            let b = parseFloat(document.getElementById("b").value);
+            let result;
+
+            if (op == "+") {
+                result = a + b;
+            }
+            else if (op == "-") {
+                result = a - b;
+            }
+            else if (op == "*") {
+                result = a * b;
+            }
+            else if (op == "/") {
+                if (b == 0) {
+                    result = "Cannot divide by zero";
+                }
+                else {
+                    result = a / b;
+                }
+            }
+
+            document.getElementById("result").innerText = "Result: " + result;
+        }
+    </script>
+
+</body>
+</html>
